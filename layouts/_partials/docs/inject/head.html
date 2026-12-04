@@ -1,11 +1,11 @@
 {{- /*
   Executa no <head>, antes do primeiro paint:
   0. Carrega o contrato de preferências (assets/prefs.js, embutido): cookie em
-     enoque.dev, válido também no site principal e no quiz, com localStorage de reserva.
+     enoque.dev, válido também no site principal e nos quizzes, com localStorage de reserva.
   1. Tema: aplica preferredTheme ('auto'|'light'|'dark') em data-theme, sem piscar
-     o tema errado. Compartilhado com o Design Patterns Quiz.
+     o tema errado. Compartilhado com os quizzes.
   2. Idioma: grava o idioma da página em preferredLanguage, para a página
-     principal e o quiz abrirem no mesmo idioma.
+     principal e os quizzes abrirem no mesmo idioma.
 */ -}}
 {{- with resources.Get "prefs.js" | resources.Minify }}
 <script>{{ .Content | safeJS }}</script>

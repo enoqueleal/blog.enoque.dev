@@ -4,7 +4,7 @@ URL: https://blog.enoque.dev
 
 Blog com artigos e trilhas de estudo sobre Java, AWS, DevOps e Observabilidade, em português e inglês. Construído com [Hugo](https://gohugo.io) extended e o tema [hugo-book](https://github.com/alex-shpak/hugo-book) (submódulo).
 
-O site principal e o Design Patterns Quiz ficam em [enoqueleal.github.io](https://github.com/enoqueleal/enoqueleal.github.io), publicado em https://enoque.dev. O blog morava lá, em `blog/`, até dezembro de 2026; o histórico dos arquivos veio junto.
+O site principal fica em [enoqueleal.github.io](https://github.com/enoqueleal/enoqueleal.github.io), publicado em https://enoque.dev, e os quizzes, como o Design Patterns Quiz, em [quizzes.enoque.dev](https://github.com/enoqueleal/quizzes.enoque.dev), publicado em https://quizzes.enoque.dev. O blog morava lá, em `blog/`, até dezembro de 2026; o histórico dos arquivos veio junto.
 
 ## Clonar
 
@@ -82,17 +82,17 @@ O blog usa a mesma identidade do site e do quiz: verde-água, Roboto nos título
 
 ## Preferências compartilhadas com enoque.dev
 
-O blog, o site principal e o quiz compartilham duas preferências:
+O blog, o site principal e os quizzes compartilham duas preferências:
 - `preferredLanguage`: `pt` ou `en`. O blog grava o idioma da página aberta.
 - `preferredTheme`: `auto`, `light` ou `dark`. O blog grava a escolha do seletor de tema.
 
-Como o blog e o site estão em origens diferentes, o `localStorage` não basta. O contrato é:
+Como o blog, o site e os quizzes estão em origens diferentes, o `localStorage` não basta. O contrato é:
 
-- **Gravação:** um cookie com o mesmo nome e `Domain=enoque.dev`, `Path=/`, `SameSite=Lax`, `Secure` e validade de um ano. O cookie vale em `enoque.dev` e em `blog.enoque.dev`. A mesma preferência também vai para o `localStorage`, como reserva.
+- **Gravação:** um cookie com o mesmo nome e `Domain=enoque.dev`, `Path=/`, `SameSite=Lax`, `Secure` e validade de um ano. O cookie vale em `enoque.dev` e em todos os subdomínios. A mesma preferência também vai para o `localStorage`, como reserva.
 - **Leitura:** o cookie, se existir. Senão, o `localStorage`, e um valor válido encontrado lá é gravado no cookie. O valor legado `pt-BR` vira `pt`.
 - **Ambiente local:** fora de `enoque.dev`, como em `localhost`, o cookie é gravado sem `Domain`.
 
-O contrato é o mesmo dos dois lados. Uma mudança nele precisa ser feita nos dois repositórios.
+O contrato é o mesmo nos três repositórios: `assets/prefs.js` aqui, `js/prefs.js` no site e `shared/prefs.js` nos quizzes, cópias idênticas. Uma mudança nele precisa ser feita nos três. Os testes e2e comparam as cópias quando os clones estão lado a lado.
 
 ## Deploy
 

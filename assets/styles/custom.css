@@ -2,8 +2,8 @@
 
 /* =====================================================================
    Identidade visual (change harmonize-blog-identity)
-   Paleta e fontes do site enoque.dev e do Design Patterns Quiz
-   (design-patterns-quiz/style.css). As regras abaixo ficam fora de
+   Paleta e fontes do site enoque.dev e dos quizzes
+   (quizzes.enoque.dev, shared/base.css). As regras abaixo ficam fora de
    @layer, então vencem as variáveis do tema (themes.css, @layer theme)
    sem editar o submódulo.
    ===================================================================== */
