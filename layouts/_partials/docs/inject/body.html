@@ -8,7 +8,7 @@
       radio.checked = radio.value === current;
       radio.addEventListener("change", function () {
         root.setAttribute("data-theme", radio.value);
-        try { localStorage.setItem("preferredTheme", radio.value); } catch (e) {}
+        if (window.enoquePrefs) window.enoquePrefs.set("preferredTheme", radio.value);
       });
     });
   })();

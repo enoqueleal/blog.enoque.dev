@@ -1,22 +1,27 @@
 {{- /*
   Executa no <head>, antes do primeiro paint:
-  1. Tema: aplica localStorage.preferredTheme ('auto'|'light'|'dark') em data-theme,
-     sem piscar o tema errado. Compartilhado com o Design Patterns Quiz.
-  2. Idioma: grava o idioma da página em localStorage.preferredLanguage,
-     para a página principal e o quiz abrirem no mesmo idioma (js/i18n.js).
+  0. Carrega o contrato de preferências (assets/prefs.js, embutido): cookie em
+     enoque.dev, válido também no site principal e no quiz, com localStorage de reserva.
+  1. Tema: aplica preferredTheme ('auto'|'light'|'dark') em data-theme, sem piscar
+     o tema errado. Compartilhado com o Design Patterns Quiz.
+  2. Idioma: grava o idioma da página em preferredLanguage, para a página
+     principal e o quiz abrirem no mesmo idioma.
 */ -}}
+{{- with resources.Get "prefs.js" | resources.Minify }}
+<script>{{ .Content | safeJS }}</script>
+{{- end }}
 <script>
   (function () {
-    try {
-      var theme = localStorage.getItem("preferredTheme");
-      if (theme === "auto" || theme === "light" || theme === "dark") {
-        document.documentElement.setAttribute("data-theme", theme);
-      }
-      localStorage.setItem("preferredLanguage", {{ site.Language.Lang }});
-    } catch (e) {}
+    var prefs = window.enoquePrefs;
+    if (!prefs) return;
+    var theme = prefs.get("preferredTheme");
+    if (theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+    }
+    prefs.set("preferredLanguage", {{ site.Language.Lang }});
   })();
 </script>
-{{- /* Fontes do blog (blog/static/fonts): só as usadas em toda página. relURL, e não
-   relLangURL, para as páginas em inglês também usarem /blog/fonts/. */ -}}
+{{- /* Fontes do blog (static/fonts): só as usadas em toda página. relURL, e não
+   relLangURL, para as páginas em inglês também usarem /fonts/. */ -}}
 <link rel="preload" href="{{ "fonts/open-sans-latin-400-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ "fonts/roboto-latin-300-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
