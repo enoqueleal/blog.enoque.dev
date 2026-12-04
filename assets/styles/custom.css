@@ -8,8 +8,8 @@
    sem editar o submódulo.
    ===================================================================== */
 
-/* ---------- fontes (blog/static/fonts, licença OFL) ---------- */
-/* Os caminhos são relativos ao CSS final, servido em /blog/. latin-ext só
+/* ---------- fontes (static/fonts, licença OFL) ---------- */
+/* Os caminhos são relativos ao CSS final, servido na raiz do site. latin-ext só
    é baixado se a página usar um caractere dele (unicode-range). */
 
 @font-face {

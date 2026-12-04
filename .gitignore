@@ -1,0 +1,22 @@
+# Sistema e editores
+.DS_Store
+._*
+.idea/
+.vscode/
+*.swp
+*~
+
+# Hugo
+public/
+resources/
+.hugo_build.lock
+
+# Testes (e2e/node_modules, relatórios e builds locais)
+node_modules/
+e2e/.site*/
+e2e/playwright-report/
+e2e/test-results/
+
+# Ambiente
+.env
+.env.*

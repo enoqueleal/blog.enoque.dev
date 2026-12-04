@@ -1,10 +1,10 @@
 # Blog do enoque.dev — Hugo extended 0.158.0 + tema hugo-book (submódulo)
 #
-# Desenvolvimento:  hugo server --source blog
-# Build produção:   hugo --source blog --minify --gc
-# Publicado em https://enoque.dev/blog/ pelo workflow .github/workflows/deploy.yml
+# Desenvolvimento:  hugo server
+# Build produção:   hugo --minify --gc
+# Publicado em https://blog.enoque.dev/ pelo workflow .github/workflows/deploy.yml
 
-baseURL: https://enoque.dev/blog/
+baseURL: https://blog.enoque.dev/
 title: enoque.dev
 theme: hugo-book
 
@@ -25,7 +25,7 @@ markup:
   highlight:
     style: base16-snazzy
 
-# Português na raiz (/blog/), inglês em /blog/en/.
+# Português na raiz (/), inglês em /en/.
 # Traduções vinculadas por diretório: mesmo caminho em content.pt e content.en.
 defaultContentLanguage: pt
 defaultContentLanguageInSubdir: false
@@ -109,14 +109,14 @@ params:
   # Novas pastas de primeiro nível aparecem no menu, a menos que tenham bookHidden: true.
   BookSection: /
 
-  BookRepo: "https://github.com/enoqueleal/enoqueleal.github.io"
+  BookRepo: "https://github.com/enoqueleal/blog.enoque.dev"
   BookLastChangeLink: "{{ .Site.Params.BookRepo }}/commit/{{ .GitInfo.Hash }}"
-  # .Path é relativo ao projeto Hugo (blog/), por isso o prefixo blog/
-  BookEditLink: "{{ .Site.Params.BookRepo }}/edit/master/blog/{{ .Path }}"
+  # .Path é relativo à raiz do projeto Hugo, que é a raiz do repositório
+  BookEditLink: "{{ .Site.Params.BookRepo }}/edit/master/{{ .Path }}"
   BookDateFormat: "02/01/2006"
 
   BookSearch: true
   BookComments: false
   BookPortableLinks: "warning"
-  # Service worker desativado: sob /blog/ ele pode servir páginas antigas após um deploy
+  # Service worker desativado: ele pode servir páginas antigas após um deploy
   BookServiceWorker: false
