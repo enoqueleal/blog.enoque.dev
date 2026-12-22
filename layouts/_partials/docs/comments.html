@@ -1,0 +1,24 @@
+{{- /*
+  Override de themes/hugo-book/layouts/_partials/docs/comments.html: Giscus no lugar do Disqus.
+  Ligado só nos artigos (cascade em hugo.yaml). Sem params.giscus.categoryId, não renderiza nada.
+  O termo é a pasta do bundle, igual em PT e EN: as duas versões compartilham a mesma discussão.
+  Não mude o termo nem renomeie a pasta de um artigo publicado: os comentários dele se perderiam da página.
+*/ -}}
+{{- with site.Params.giscus }}
+{{- if and .repoId .categoryId }}
+<section class="comments markdown" aria-labelledby="comments-heading">
+  <h2 id="comments-heading">{{ i18n "commentsHeading" }}</h2>
+  <div class="giscus"
+    data-repo="{{ .repo }}"
+    data-repo-id="{{ .repoId }}"
+    data-category="{{ .category }}"
+    data-category-id="{{ .categoryId }}"
+    data-term="{{ printf "posts/%s" (path.Base $.File.Dir) }}"
+    data-lang="{{ site.Language.Lang }}"></div>
+  <noscript><p><a href="https://github.com/{{ .repo }}/discussions">{{ i18n "commentsNoScript" }}</a></p></noscript>
+</section>
+{{- with resources.Get "comments.js" | resources.Minify | resources.Fingerprint }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous" defer></script>
+{{- end }}
+{{- end }}
+{{- end }}

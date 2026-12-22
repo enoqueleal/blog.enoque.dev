@@ -80,6 +80,15 @@ O blog usa a mesma identidade do site e do quiz: verde-água, Roboto nos título
 - **Marca:** o ícone `</>` vem de `layouts/_partials/docs/brand.html`, override do partial do tema. Ele vale para o menu lateral e o cabeçalho do celular.
 - **Cartões:** na lista de artigos e nas páginas de tag, cada artigo é um cartão, só por CSS (`.book-post:has(> h2)`). A página do artigo, cujo título é `h1`, não vira cartão. As capas aparecem inteiras, na proporção do arquivo.
 
+### Comentários
+
+Os artigos têm comentários com o [Giscus](https://giscus.app), guardados no GitHub Discussions deste repositório. Para comentar, o leitor entra com a conta do GitHub.
+
+- **Configuração:** `params.giscus` no `hugo.yaml`. Sem `categoryId`, os comentários não aparecem. Os IDs são públicos.
+- **Onde aparecem:** só nos artigos, pelo `cascade` do `hugo.yaml`. Para desligar em um artigo, use `BookComments: false` no front matter.
+- **Discussão:** criada no primeiro comentário ou reação e identificada pela pasta do artigo, então as versões PT e EN compartilham a conversa. Renomear a pasta de um artigo publicado desliga a página dos comentários antigos.
+- **Código:** `layouts/_partials/docs/comments.html`, override do partial do tema, e `assets/comments.js`, que acompanha o seletor de tema.
+
 ## Preferências compartilhadas com enoque.dev
 
 O blog, o site principal e os quizzes compartilham duas preferências:

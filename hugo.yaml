@@ -102,6 +102,14 @@ services:
   googleAnalytics:
     ID: G-X9L3PKSVL0
 
+# Comentários só nos artigos (para desligar em um deles: BookComments: false no front matter)
+cascade:
+  - target:
+      path: /posts/**
+      kind: page
+    params:
+      BookComments: true
+
 params:
   BookTheme: auto
   BookToC: true
@@ -116,7 +124,14 @@ params:
   BookDateFormat: "02/01/2006"
 
   BookSearch: true
-  BookComments: false
+  BookComments: false # ligado só nos artigos, pelo cascade abaixo
+  # Comentários com Giscus (GitHub Discussions). Os IDs são públicos.
+  # Sem categoryId, os comentários não aparecem.
+  giscus:
+    repo: enoqueleal/blog.enoque.dev
+    repoId: R_kgDOWG5hkA
+    category: Announcements # só o autor e o Giscus abrem discussões
+    categoryId: DIC_kwDOWG5hkM4DOGLA
   BookPortableLinks: "warning"
   # Service worker desativado: ele pode servir páginas antigas após um deploy
   BookServiceWorker: false

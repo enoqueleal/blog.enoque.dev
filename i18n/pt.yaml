@@ -30,3 +30,7 @@
   translation: Vídeo-aula publicada em
 - id: sectionOverview
   translation: Visão geral
+- id: commentsHeading
+  translation: Comentários
+- id: commentsNoScript
+  translation: Ver os comentários no GitHub

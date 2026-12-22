@@ -30,3 +30,7 @@
   translation: Video lesson published on
 - id: sectionOverview
   translation: Overview
+- id: commentsHeading
+  translation: Comments
+- id: commentsNoScript
+  translation: See the comments on GitHub
