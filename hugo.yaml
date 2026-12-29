@@ -100,7 +100,7 @@ taxonomies:
 
 services:
   googleAnalytics:
-    ID: G-X9L3PKSVL0
+    ID: G-YK3VRHJ0LQ
 
 # Comentários só nos artigos (para desligar em um deles: BookComments: false no front matter)
 cascade:
