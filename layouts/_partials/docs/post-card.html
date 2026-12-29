@@ -1,4 +1,8 @@
-{{/* Cartão de artigo: mesma marcação de themes/hugo-book/layouts/posts/list.html, para a home (layouts/home.html). */}}
+{{/* Cartão de artigo, usado por docs/post-list.html. Contexto: (dict "Page" .Page "Eager" bool).
+   A marcação segue themes/hugo-book/layouts/posts/list.html. O link do título cobre o cartão
+   inteiro por CSS (custom.css): não ponha outro link em volta. */}}
+{{- $eager := .Eager -}}
+{{- with .Page }}
 <article class="book-post markdown">
   <h2>
     <a href="{{ .RelPermalink }}">{{ partial "docs/title" . }}</a>
@@ -10,11 +14,25 @@
         {{- .Summary | truncate 256 -}}
       </div>
     </div>
-    {{- $thumbnail := default "thumbnail.*" .Params.BookPostThumbnail -}}
-    {{- with or (.Resources.GetMatch $thumbnail) (resources.GetMatch $thumbnail) -}}
+    {{- with .Resources.GetMatch (default "thumbnail.*" .Params.BookPostThumbnail) -}}
     <div class="book-post-thumbnail">
-      <img src="{{ .RelPermalink }}" alt="{{ partial "docs/text/i18n" "Thumbnail" }}" />
+      {{- /* WebP em até dois tamanhos, sem ampliar. SVG e afins vão como estão. O arquivo original
+             continua publicado e é o que o og:image usa. A proporção vai no style porque a do tema
+             (4/3) venceria a dos atributos, e a página pularia quando a capa carregasse. */ -}}
+      {{- if in (slice "png" "jpeg" "webp") .MediaType.SubType -}}
+        {{- $cover := . -}}
+        {{- $image := "" -}}
+        {{- $srcset := slice -}}
+        {{- range uniq (slice (math.Min 640 .Width) (math.Min 1280 .Width)) -}}
+          {{- $image = $cover.Resize (printf "%dx webp q80" (int .)) -}}
+          {{- $srcset = $srcset | append (printf "%s %dw" $image.RelPermalink $image.Width) -}}
+        {{- end -}}
+      <img src="{{ $image.RelPermalink }}" srcset="{{ delimit $srcset ", " }}" sizes="(max-width: 56rem) calc(100vw - 5rem), 16rem" width="{{ $image.Width }}" height="{{ $image.Height }}" style="aspect-ratio: {{ $image.Width }} / {{ $image.Height }}" alt="" {{ if not $eager }}loading="lazy" {{ end }}decoding="async" />
+      {{- else -}}
+      <img src="{{ .RelPermalink }}" alt="" {{ if not $eager }}loading="lazy" {{ end }}decoding="async" />
+      {{- end -}}
     </div>
     {{- end -}}
   </div>
 </article>
+{{- end }}

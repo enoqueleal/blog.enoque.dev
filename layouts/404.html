@@ -1,0 +1,44 @@
+{{/* Override de themes/hugo-book/layouts/404.html. O GitHub Pages serve só /404.html, também
+   para endereços em /en/, então a página traz os dois idiomas. O noindex e a exceção do
+   preferredLanguage estão em inject/head.html. */}}
+{{ define "main" }}
+  {{- $texts := dict
+    "pt" (dict "title" "Página não encontrada" "text" "Este endereço não existe ou mudou de lugar. Continue por aqui:" "posts" "Artigos" "tracks" "Trilhas")
+    "en" (dict "title" "Page not found" "text" "This address doesn't exist or has moved. Keep going from here:" "posts" "Articles" "tracks" "Tracks")
+  -}}
+  <article class="markdown not-found">
+  {{- range $i, $site := hugo.Sites }}
+    {{- $t := index $texts $site.Language.Lang }}
+    <section lang="{{ $site.Language.Locale }}">
+      {{ if eq $i 0 }}<h1>{{ $t.title }}</h1>{{ else }}<h2>{{ $t.title }}</h2>{{ end }}
+      <p>{{ $t.text }}</p>
+      <ul>
+        <li><a href="{{ $site.Home.RelPermalink }}">{{ $t.posts }}</a></li>
+        {{- with $site.GetPage "/docs" }}
+        <li><a href="{{ .RelPermalink }}">{{ $t.tracks }}</a></li>
+        {{- end }}
+      </ul>
+    </section>
+  {{- end }}
+  </article>
+{{ end }}
+
+{{ define "toc-container" }}
+<aside class="book-toc">
+  <div class="book-toc-content">
+    {{ template "toc" . }}
+  </div>
+</aside>
+{{ end }}
+
+{{ define "breadcrumbs" }}
+<!-- -->
+{{ end }}
+
+{{ define "toc" }}
+  {{ partial "docs/taxonomy" . }}
+{{ end }}
+
+{{ define "footer" }}
+<!-- -->
+{{ end }}

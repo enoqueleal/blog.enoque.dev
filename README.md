@@ -43,7 +43,7 @@ hugo new content.pt/docs/java/streams.md          # nova página na trilha Java
 | `sobre.md` | **Sobre** | `/sobre/` · `/en/about/` | Resumo do blog: propósito, temas e organização |
 
 - Os artigos nascem com `draft: true`. Remova a linha para publicar. Use `tags` (ex.: `["java", "aws"]`) e, se quiser, `summary` para o resumo da lista. As tags são hashtags: só minúsculas e dígitos, sem acento, espaço ou hífen (`bancodedados`), exibidas como `#java`.
-- **A home do blog é a lista de artigos**, paginada e em cartões, gerada por `layouts/home.html` (cartão em `layouts/_partials/docs/post-card.html`, igual ao da lista do tema). `/posts/` e `/en/posts/` redirecionam para a home (`aliases` no `_index.md` de cada idioma); a seção `posts/` só gera o RSS (`outputs: [rss]`).
+- **A home do blog é a lista de artigos**, paginada e em cartões, gerada por `layouts/home.html` (lista em `layouts/_partials/docs/post-list.html`, cartão em `post-card.html`; as páginas de tag usam os mesmos). `/posts/` e `/en/posts/` redirecionam para a home (`aliases` no `_index.md` de cada idioma); a seção `posts/` só gera o RSS (`outputs: [rss]`).
 - O item **Artigos** do menu fica em `languages.<idioma>.menus.before`, no `hugo.yaml`, para ter o nome traduzido. As redes e enoque.dev (`menus.after`) são uma lista só, compartilhada pelos dois idiomas com a âncora YAML `&menuAfter`.
 - `BookSection: /` faz o menu mostrar **todas as pastas de primeiro nível**. Uma pasta nova nesse nível aparece no menu, a menos que o `_index.md` dela tenha `bookHidden: true`.
 - **Trilhas** aparece recolhida no menu (`bookCollapseSection: true` em `docs/_index.md`). O texto e a seta abrem e fecham a seção, graças ao override `layouts/_partials/docs/menu-filetree.html`, e ela vem aberta quando o leitor está numa trilha. Uma trilha com subpáginas também fica recolhível, como Java e o Car Store. Com `bookMenuOverview: true` no `_index.md`, ela ganha o subitem "Visão geral", que leva à página da própria seção, já que o título só abre e fecha. **Artigos** não tem subitens.
@@ -78,7 +78,18 @@ O blog usa a mesma identidade do site e do quiz: verde-água, Roboto nos título
 - **Fontes:** em `static/fonts/` (Fontsource 5.3.0, licença OFL nos arquivos `LICENSE-*.txt`), declaradas no `custom.css`. O `inject/head.html` faz `preload` das duas usadas em toda página.
 - **Contraste:** o verde `#83af9d` é só decorativo (traços e barras); os links usam `#3d6b5a` no claro e `#93c5b1` no escuro. O teste `e2e/tests/identity.spec.ts` confere cores, fontes e acessibilidade (axe-core) nos dois temas.
 - **Marca:** o ícone `</>` vem de `layouts/_partials/docs/brand.html`, override do partial do tema. Ele vale para o menu lateral e o cabeçalho do celular.
-- **Cartões:** na lista de artigos e nas páginas de tag, cada artigo é um cartão, só por CSS (`.book-post:has(> h2)`). A página do artigo, cujo título é `h1`, não vira cartão. As capas aparecem inteiras, na proporção do arquivo.
+- **Cartões:** na lista de artigos e nas páginas de tag, cada artigo é um cartão, só por CSS (`.book-post:has(> h2)`). A página do artigo, cujo título é `h1`, não vira cartão. As capas aparecem inteiras, na proporção do arquivo. O link do título cobre o cartão inteiro, também por CSS; não ponha outro link em volta.
+- **Capas da lista:** o build gera versões WebP de até 640 e 1280 px a partir do `thumbnail.*`. O arquivo original continua sendo a capa do artigo e a imagem de compartilhamento.
+- **Leitura:** no computador, artigos, labs, trilhas e Sobre usam texto de 18 px em coluna de 46rem. No celular, 16 px.
+
+### Leitura e navegação
+
+- **Busca:** `assets/search.js` é um override do tema, com o título inteiro nos resultados e a mensagem de busca sem resultado. As mudanças estão marcadas com `blog:`; ao atualizar o tema, compare os dois arquivos.
+- **Código:** as cores ficam no `custom.css` (`noClasses: false` no `hugo.yaml`). Ao trocar o estilo, gere as regras com `hugo gen chromastyles`. O botão "Copiar" vem de `assets/code-copy.js`, só nas páginas com código.
+- **Continue lendo:** até 3 artigos no fim de cada artigo, primeiro os que têm mais tags em comum e depois os mais recentes (`layouts/_partials/docs/post-prev-next.html`). Não precisa de configuração; capriche nas tags.
+- **Página 404:** `layouts/404.html`, uma só para os dois idiomas, porque o GitHub Pages só serve o `/404.html`. Ela não grava o idioma preferido.
+- **Tags:** `/tags/` e `/en/tags/` listam todas as tags (`layouts/taxonomy.html`); a página de cada uma é `layouts/term.html`.
+- **Compartilhamento:** os artigos usam a própria capa; as outras páginas, `static/images/compartilhar.png` (1200×630), definida em `params.images`.
 
 ### Comentários
 

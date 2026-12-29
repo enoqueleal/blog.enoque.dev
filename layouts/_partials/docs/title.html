@@ -7,6 +7,9 @@
 {{/* Override: termos de taxonomia (tags) aparecem como hashtag, ex.: #java */}}
 {{ if eq .Kind "term" }}
   {{ $title = printf "#%s" (.Data.Term | lower) }}
+{{/* Override: a página 404 serve aos dois idiomas */}}
+{{ else if eq .Kind "404" }}
+  {{ $title = "Página não encontrada" }}
 {{ else if .LinkTitle }}
   {{ $title = .LinkTitle }}
 {{ else if .Title }}

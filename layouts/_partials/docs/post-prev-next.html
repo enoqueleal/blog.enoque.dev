@@ -1,0 +1,27 @@
+{{- /* Override de themes/hugo-book/layouts/_partials/docs/post-prev-next.html: no lugar de
+   anterior/próximo, "Continue lendo", com até 3 artigos do mesmo idioma. Primeiro os que têm
+   mais tags em comum; no empate, e para completar, os mais recentes. */ -}}
+{{- $tags := .Params.tags | default slice -}}
+{{- $ranked := slice -}}
+{{- range where (where site.RegularPages "Section" "posts") "Draft" false -}}
+  {{- if ne . $ -}}
+    {{- $shared := len (intersect $tags (.Params.tags | default slice)) -}}
+    {{- /* Peso maior que qualquer data em segundos: as tags decidem antes da data. */ -}}
+    {{- $ranked = $ranked | append (dict "Page" . "Score" (add (mul $shared 100000000000) .Date.Unix)) -}}
+  {{- end -}}
+{{- end -}}
+{{- with $ranked }}
+<section class="keep-reading markdown" aria-labelledby="keep-reading-heading">
+  <h2 id="keep-reading-heading">{{ i18n "keepReading" }}</h2>
+  <ul class="recent-posts">
+    {{- range first 3 (sort . "Score" "desc") }}
+    {{- with .Page }}
+    <li>
+      <a href="{{ .RelPermalink }}">{{ partial "docs/title" . }}</a>
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ partial "docs/date" (dict "Date" .Date "Format" site.Params.BookDateFormat) }}</time>
+    </li>
+    {{- end }}
+    {{- end }}
+  </ul>
+</section>
+{{- end }}

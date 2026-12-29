@@ -34,3 +34,19 @@
   translation: Comentários
 - id: commentsNoScript
   translation: Ver os comentários no GitHub
+- id: searchNoResults
+  translation: Nenhum resultado para
+- id: copyCode
+  translation: Copiar
+- id: copiedCode
+  translation: Copiado
+- id: keepReading
+  translation: Continue lendo
+- id: skipToContent
+  translation: Pular para o conteúdo
+- id: Table of Contents
+  translation: Sumário
+- id: articleCount
+  translation:
+    one: "{{ .Count }} artigo"
+    other: "{{ .Count }} artigos"

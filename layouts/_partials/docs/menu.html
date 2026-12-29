@@ -1,0 +1,24 @@
+{{- /* Override de themes/hugo-book/layouts/_partials/docs/menu.html: acrescenta o link "Pular para o
+   conteúdo", primeira parada do Tab no computador. O destino está em inject/content-before.html. */ -}}
+<a class="skip-link" href="#main-content">{{ i18n "skipToContent" }}</a>
+<nav>
+{{ partial "docs/brand" . }}
+{{ partial "docs/search" . }}
+{{ if gt (len hugo.Sites) 1 }}
+  {{ partial "docs/sites" . }}
+{{ end }}
+
+{{ partial "docs/inject/menu-before" . }}
+{{ partial "docs/menu-hugo" (dict "Page" .Page "Menu" .Site.Menus.before) }}
+
+{{ partial "docs/menu-filetree" . }}
+
+{{ partial "docs/menu-hugo" (dict "Page" .Page "Menu" .Site.Menus.after) }}
+{{ partial "docs/inject/menu-after" . }}
+</nav>
+
+<!-- Restore menu position as soon as possible to avoid flickering -->
+{{ $script := resources.Get "menu-reset.js" | resources.Minify }}
+{{ with $script.Content }}
+  <script>{{ . | safeJS }}</script>
+{{ end }}

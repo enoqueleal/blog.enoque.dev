@@ -19,3 +19,9 @@
 <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous" defer></script>
 {{- end }}
 {{- end }}
+{{- /* Botão "Copiar" nos blocos de código: só nas páginas que têm algum. */ -}}
+{{- if findRE `<pre[\s>]` .Content 1 }}
+{{- with resources.Get "code-copy.js" | resources.Minify | resources.Fingerprint }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous" data-copy="{{ i18n "copyCode" }}" data-copied="{{ i18n "copiedCode" }}" defer></script>
+{{- end }}
+{{- end }}

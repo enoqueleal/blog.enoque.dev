@@ -1,0 +1,28 @@
+{{/* Override de themes/hugo-book/layouts/term.html: a página da tag ganha o título (#tag)
+   e usa os mesmos cartões da home, com capa. */}}
+{{ define "main" }}
+  <header class="markdown book-home-header">
+    <h1>{{ partial "docs/title" . }}</h1>
+  </header>
+  {{ partial "docs/post-list" .Paginator.Pages }}
+{{ end }}
+
+{{ define "toc-container" }}
+<aside class="book-toc">
+  <div class="book-toc-content">
+    {{ template "toc" . }}
+  </div>
+</aside>
+{{ end }}
+
+{{ define "breadcrumbs" }}
+<!-- -->
+{{ end }}
+
+{{ define "toc" }}
+  {{ partial "docs/taxonomy" . }}
+{{ end }}
+
+{{ define "footer" }}
+  {{ partial "docs/pagination" . }}
+{{ end }}

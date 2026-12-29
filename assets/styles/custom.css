@@ -257,6 +257,9 @@ h1, h2, h3, h4, h5, h6,
 }
 .book-post-tags a {
   flex: none;
+  display: flex;
+  align-items: center;
+  min-height: 1.5rem; /* área de toque */
   padding: 0.125rem 0.625rem;
   border-radius: 999px;
   background: var(--accent-soft);
@@ -322,6 +325,24 @@ h1, h2, h3, h4, h5, h6,
 }
 .book-post > h2 {
   margin-top: 0;
+}
+
+/* O link do título cobre o cartão; as tags ficam por cima. Um link novo dentro do cartão
+   também precisa de z-index 2. O isolate evita que essa pilha passe por cima do menu do celular. */
+.book-post:has(> h2) {
+  position: relative;
+  isolation: isolate;
+}
+.book-post > h2 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+.book-post:has(> h2) :is(.book-post-tags, .book-post-content) a {
+  position: relative;
+  z-index: 2;
 }
 .book-post-container {
   align-items: flex-start;
@@ -564,4 +585,255 @@ h1, h2, h3, h4, h5, h6,
 }
 .markdown .child-pages > li > p {
   margin: 0.25rem 0 0;
+}
+
+/* =====================================================================
+   Leitura e uso (change blog-reading-ux)
+   ===================================================================== */
+
+/* ---------- medida de leitura ---------- */
+/* No computador, texto de 18 px em coluna de 46rem (menos de 80 caracteres por linha) em
+   artigos, labs, trilhas e Sobre. A home e as tags mantêm a largura do tema, para os cartões.
+   Logo acima de 56rem, onde o tema deixa de usar o layout de celular. */
+@media screen and (min-width: 56.01rem) {
+  :is(.book-kind-page, .book-kind-section) .book-page {
+    max-width: 46rem;
+  }
+  :is(.book-kind-page, .book-kind-section) .book-page > article.markdown {
+    font-size: 1.125rem;
+    line-height: 1.65;
+  }
+}
+
+/* Blocos de código não acompanham o texto: 14 px sempre (0.875em do tema sobre 1rem). */
+.markdown pre {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* ---------- links no texto ---------- */
+/* Sublinhados sempre, para não depender da cor. Fora: títulos, cartões, etiquetas e as listas
+   de navegação (vídeo-aulas, artigos relacionados e "Continue lendo"). */
+.markdown:not(.book-post:has(> h2)) :is(p, li) a[href],
+.original-source a[href] {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.markdown:not(.book-post:has(> h2)) :is(p, li) a[href]:hover,
+.original-source a[href]:hover {
+  text-decoration-thickness: 2px;
+}
+.markdown :is(.child-pages, .recent-posts, .tag-list) > li > a[href]:not(:hover) {
+  text-decoration: none;
+}
+
+/* ---------- código: cores ---------- */
+/* Saída de `hugo gen chromastyles --style=base16-snazzy`, com uma mudança: os comentários
+   passaram de #78787e (3,25:1) para #9a9aa3 (5,10:1). */
+.markdown pre.chroma { color:#e2e4e5;background-color:#282a36;tab-size:4;-webkit-text-size-adjust:none; }
+.chroma .err { color:#ff5c57 }
+.chroma .lnlinks { outline:none;text-decoration:none;color:inherit }
+.chroma .lntd { vertical-align:top;padding:0;margin:0;border:0; }
+.chroma .lntable { border-spacing:0;padding:0;margin:0;border:0; }
+.chroma .hl { background-color:#3d3f4a }
+.chroma .lnt { white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f }
+.chroma .ln { white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f }
+.chroma .line { display:flex; }
+.chroma .k { color:#ff6ac1 }
+.chroma .kc { color:#ff6ac1 }
+.chroma .kd { color:#ff5c57 }
+.chroma .kn { color:#ff6ac1 }
+.chroma .kp { color:#ff6ac1 }
+.chroma .kr { color:#ff6ac1 }
+.chroma .kt { color:#9aedfe }
+.chroma .na { color:#57c7ff }
+.chroma .nc { color:#f3f99d }
+.chroma .no { color:#ff9f43 }
+.chroma .nd { color:#ff9f43 }
+.chroma .nl { color:#ff5c57 }
+.chroma .nt { color:#ff6ac1 }
+.chroma .nb { color:#ff5c57 }
+.chroma .nv { color:#ff5c57 }
+.chroma .vc { color:#ff5c57 }
+.chroma .vg { color:#ff5c57 }
+.chroma .vi { color:#ff5c57 }
+.chroma .vm { color:#ff5c57 }
+.chroma .nf { color:#57c7ff }
+.chroma .fm { color:#57c7ff }
+.chroma .s { color:#5af78e }
+.chroma .sa { color:#5af78e }
+.chroma .sb { color:#5af78e }
+.chroma .sc { color:#5af78e }
+.chroma .dl { color:#5af78e }
+.chroma .sd { color:#5af78e }
+.chroma .s2 { color:#5af78e }
+.chroma .se { color:#5af78e }
+.chroma .sh { color:#5af78e }
+.chroma .si { color:#5af78e }
+.chroma .sx { color:#5af78e }
+.chroma .sr { color:#5af78e }
+.chroma .s1 { color:#5af78e }
+.chroma .ss { color:#5af78e }
+.chroma .m { color:#ff9f43 }
+.chroma .mb { color:#ff9f43 }
+.chroma .mf { color:#ff9f43 }
+.chroma .mh { color:#ff9f43 }
+.chroma .mi { color:#ff9f43 }
+.chroma .il { color:#ff9f43 }
+.chroma .mo { color:#ff9f43 }
+.chroma .o { color:#ff6ac1 }
+.chroma .ow { color:#ff6ac1 }
+.chroma .c { color:#9a9aa3 }
+.chroma .ch { color:#9a9aa3 }
+.chroma .cm { color:#9a9aa3 }
+.chroma .c1 { color:#9a9aa3 }
+.chroma .cs { color:#9a9aa3 }
+.chroma .cp { color:#9a9aa3 }
+.chroma .cpf { color:#9a9aa3 }
+.chroma .gd { color:#ff5c57 }
+.chroma .ge { text-decoration:underline }
+.chroma .gr { color:#ff5c57 }
+.chroma .gh { font-weight:bold }
+.chroma .gi { font-weight:bold }
+.chroma .go { color:#43454f }
+.chroma .gs { font-style:italic }
+.chroma .gu { font-weight:bold }
+.chroma .gl { text-decoration:underline }
+
+/* ---------- código: botão "Copiar" (assets/code-copy.js) ---------- */
+
+.code-block {
+  position: relative;
+}
+/* Faixa reservada para o botão, que assim nunca cobre o código. Vem do CSS, e não do script,
+   para a página não pular quando ele carrega. */
+@media (scripting: enabled) {
+  .markdown pre:has(> code) {
+    padding-top: 2.75rem;
+  }
+}
+.code-copy {
+  position: absolute;
+  top: 0.375rem;
+  right: 0.375rem;
+  min-height: 2rem;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid #5b5f73;
+  border-radius: 0.375rem;
+  background: #282a36;
+  color: #e2e4e5;
+  font-family: var(--font-body);
+  font-size: var(--font-size-smallest);
+  cursor: pointer;
+}
+.code-copy:hover {
+  border-color: #e2e4e5;
+}
+/* Bloco sem linguagem: usa as cores do tema, e o botão também. */
+.code-block:has(> pre:not(.chroma)) .code-copy {
+  border-color: var(--gray-500);
+  background: var(--body-background);
+  color: var(--body-font-color);
+}
+.code-copy-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- busca ---------- */
+
+.book-search input::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+.book-search-empty {
+  margin-top: 1rem;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- "Continue lendo" ---------- */
+
+.keep-reading {
+  margin: 0 0 2.5rem;
+  font-size: 1rem;
+}
+.keep-reading .recent-posts {
+  padding: 0;
+}
+.keep-reading .recent-posts a {
+  margin: 0;
+  padding: 0;
+  font-weight: 600;
+}
+
+/* ---------- /tags/ ---------- */
+
+.markdown .tag-list {
+  padding: 0;
+  list-style: none;
+}
+.tag-list li {
+  align-items: center;
+}
+.tag-list a {
+  font-size: var(--font-size-smaller);
+}
+.tag-list span {
+  color: var(--text-muted);
+  font-size: var(--font-size-smaller);
+}
+
+/* ---------- "Pular para o conteúdo" ---------- */
+
+.skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 3;
+  padding: 0.5rem 1rem;
+  border-radius: 0.375rem;
+  background: var(--body-background);
+}
+.skip-link:not(:focus) {
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+#main-content:focus {
+  outline: none;
+}
+
+/* ---------- celular: áreas de toque do cabeçalho ---------- */
+
+.book-header label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+}
+.book-header > .flex > div:empty {
+  width: 2.75rem; /* sem botão de sumário, a marca continua centralizada */
+}
+
+@media screen and (max-width: 56rem) {
+  /* Em coluna, a capa encolheria até a imagem chegar, e a página pularia. */
+  .book-post .book-post-thumbnail {
+    width: 100%;
+  }
+  .skip-link {
+    display: none; /* o menu já fica fechado */
+  }
+  .book-header {
+    padding: 0.25rem 0.25rem 0;
+  }
 }

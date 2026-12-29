@@ -24,6 +24,7 @@ markup:
     startLevel: 1
   highlight:
     style: base16-snazzy
+    noClasses: false # cores no custom.css (com os comentários mais claros); ao trocar o estilo, gere de novo
 
 # Português na raiz (/), inglês em /en/.
 # Traduções vinculadas por diretório: mesmo caminho em content.pt e content.en.
@@ -122,6 +123,9 @@ params:
   # .Path é relativo à raiz do projeto Hugo, que é a raiz do repositório
   BookEditLink: "{{ .Site.Params.BookRepo }}/edit/master/{{ .Path }}"
   BookDateFormat: "02/01/2006"
+
+  # Prévia nas redes das páginas sem capa própria (1200x630)
+  images: ["images/compartilhar.png"]
 
   BookSearch: true
   BookComments: false # ligado só nos artigos, pelo cascade abaixo

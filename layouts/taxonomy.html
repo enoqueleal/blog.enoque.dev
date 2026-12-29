@@ -1,0 +1,27 @@
+{{/* Lista de todas as tags (/tags/ e /en/tags/), que o tema deixa em branco. */}}
+{{ define "main" }}
+  <article class="markdown">
+    <h1>{{ partial "docs/title" . }}</h1>
+    <ul class="tag-list">
+    {{- range .Pages.ByTitle }}
+      <li class="book-post-tags">
+        <a href="{{ .RelPermalink }}">{{ partial "docs/title" . }}</a>
+        <span>{{ i18n "articleCount" (len .Pages) }}</span>
+      </li>
+    {{- end }}
+    </ul>
+  </article>
+{{ end }}
+
+{{/* Coluna vazia: mantém o conteúdo na mesma posição das outras páginas */}}
+{{ define "toc-container" }}
+<div class="book-toc"></div>
+{{ end }}
+
+{{ define "breadcrumbs" }}
+<!-- -->
+{{ end }}
+
+{{ define "footer" }}
+<!-- -->
+{{ end }}

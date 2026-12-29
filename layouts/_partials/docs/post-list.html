@@ -1,0 +1,8 @@
+{{- /* Lista de artigos em cartões, para a home e as páginas de tag. Contexto: as páginas.
+   Só a primeira capa carrega de imediato; as outras, quando se aproximam da tela. */ -}}
+{{- $firstCover := false -}}
+{{- range . -}}
+  {{- $cover := .Resources.GetMatch (default "thumbnail.*" .Params.BookPostThumbnail) -}}
+  {{- partial "docs/post-card" (dict "Page" . "Eager" (and $cover (not $firstCover))) -}}
+  {{- if $cover }}{{ $firstCover = true }}{{ end -}}
+{{- end -}}
