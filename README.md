@@ -87,6 +87,7 @@ O blog usa a mesma identidade do site e do quiz: verde-água, Roboto nos título
 - **Busca:** `assets/search.js` é um override do tema, com o título inteiro nos resultados e a mensagem de busca sem resultado. As mudanças estão marcadas com `blog:`; ao atualizar o tema, compare os dois arquivos.
 - **Código:** as cores ficam no `custom.css` (`noClasses: false` no `hugo.yaml`). Ao trocar o estilo, gere as regras com `hugo gen chromastyles`. O botão "Copiar" vem de `assets/code-copy.js`, só nas páginas com código.
 - **Continue lendo:** até 3 artigos no fim de cada artigo, primeiro os que têm mais tags em comum e depois os mais recentes (`layouts/_partials/docs/post-prev-next.html`). Não precisa de configuração; capriche nas tags.
+- **Tags e sumário no celular:** o botão da direita do cabeçalho abre um painel sobre a página (`custom.css`). Ele abre sem JavaScript; `assets/toc-panel.js` cuida de fechar ao tocar fora, escolher um item ou apertar Esc. Num artigo sem seções, o botão não aparece.
 - **Página 404:** `layouts/404.html`, uma só para os dois idiomas, porque o GitHub Pages só serve o `/404.html`. Ela não grava o idioma preferido.
 - **Tags:** `/tags/` e `/en/tags/` listam todas as tags (`layouts/taxonomy.html`); a página de cada uma é `layouts/term.html`.
 - **Compartilhamento:** os artigos usam a própria capa; as outras páginas, `static/images/compartilhar.png` (1200×630), definida em `params.images`.

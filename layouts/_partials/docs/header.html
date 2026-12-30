@@ -1,0 +1,20 @@
+{{- /* Override de themes/hugo-book/layouts/_partials/docs/header.html (cabeçalho do celular): o nome
+   dos botões vem de um texto oculto, porque <label> não aceita aria-label, e o da direita se
+   chama "Tags" onde abre a lista de tags. */ -}}
+<div class="flex align-center justify-between gap">
+  <input type="checkbox" class="toggle" id="menu-control" />
+  <label for="menu-control">
+    <span class="visually-hidden">{{ partial "docs/text/i18n" "Menu" }}</span>
+    <svg class="book-icon" aria-hidden="true">{{ partial "docs/icon" "menu" }}</svg>
+  </label>
+
+  {{ partial "docs/brand" . }}
+
+  {{ if .Param "BookToC" | default true }}
+  <input type="checkbox" class="toggle" id="toc-control" />
+  <label for="toc-control">
+    <span class="visually-hidden">{{ partial "docs/text/i18n" (cond (in (slice "home" "term" "404") .Kind) "Tags" "Table of Contents") }}</span>
+    <svg class="book-icon" aria-hidden="true">{{ partial "docs/icon" "toc" }}</svg>
+  </label>
+  {{ else }}<div></div>{{ end }}
+</div>

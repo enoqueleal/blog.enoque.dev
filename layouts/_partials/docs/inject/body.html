@@ -25,3 +25,9 @@
 <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous" data-copy="{{ i18n "copyCode" }}" data-copied="{{ i18n "copiedCode" }}" defer></script>
 {{- end }}
 {{- end }}
+{{- /* Painel de tags e sumário do celular: fecha ao tocar fora, ao escolher um item e com Esc. */ -}}
+{{- if .Param "BookToC" | default true }}
+{{- with resources.Get "toc-panel.js" | resources.Minify | resources.Fingerprint }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous" defer></script>
+{{- end }}
+{{- end }}

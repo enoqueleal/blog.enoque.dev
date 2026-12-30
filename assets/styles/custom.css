@@ -814,6 +814,15 @@ h1, h2, h3, h4, h5, h6,
 
 /* ---------- celular: áreas de toque do cabeçalho ---------- */
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 .book-header label {
   display: flex;
   align-items: center;
@@ -835,5 +844,47 @@ h1, h2, h3, h4, h5, h6,
   }
   .book-header {
     padding: 0.25rem 0.25rem 0;
+  }
+}
+
+/* ---------- celular: painel de tags e sumário ---------- */
+/* O botão da direita do cabeçalho abre um painel abaixo dele, por cima da página. O tema o
+   punha no meio do conteúdo, espremido à esquerda por uma margem que só serve ao computador.
+   Abrir e fechar é do tema (#toc-control); fechar ao tocar fora é de assets/toc-panel.js. */
+@media screen and (max-width: 56rem) {
+  .book-container {
+    position: relative;
+  }
+  .book-toc {
+    position: absolute;
+    top: 3.25rem;
+    right: 0.5rem;
+    z-index: 0; /* sobre a página e sob o menu lateral (1) */
+    width: min(18rem, calc(100vw - 1rem));
+    margin: 0;
+    border: 1px solid var(--gray-200);
+    border-radius: 0.75rem;
+    background: var(--body-background);
+    box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.18);
+  }
+  .book-toc .book-toc-content {
+    max-height: 70vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .book-toc nav > ul,
+  .book-toc .book-section-flat {
+    margin: 0;
+  }
+  .book-toc li.flex {
+    gap: 0.5rem; /* entre a tag e o número */
+  }
+  /* Artigo sem seções: o painel abriria vazio. Some o botão, e a marca continua centralizada. */
+  body:not(:has(.book-toc a[href])) .book-header :is(#toc-control, label[for="toc-control"]) {
+    visibility: hidden;
+  }
+  /* O Safari do iPhone só avisa toques em áreas "clicáveis": sem isto, tocar no texto não fecharia. */
+  body:has(#toc-control:checked) .book-container {
+    cursor: pointer;
   }
 }
